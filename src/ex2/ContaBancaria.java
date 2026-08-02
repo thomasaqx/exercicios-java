@@ -20,18 +20,6 @@ public class ContaBancaria {
         Titular = titular;
     }
 
-    public String getNumeroConta() {
-        return numeroConta;
-    }
-
-    public String getTitular() {
-        return Titular;
-    }
-
-    public double getSaldo() {
-        return saldo;
-    }
-
     public void depositar(double valor) {
         this.saldo += valor;
         System.out.println("Depósito de R$ " + valor + " realizado!");
