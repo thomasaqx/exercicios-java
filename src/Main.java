@@ -1,25 +1,24 @@
 
 
 import ex2.ContaBancaria;
+import ex3.Aluno;
+import ex3.Professor;
 
 import java.util.Scanner;
 
 public class Main {
 
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
 
-        ContaBancaria contaTeste = new ContaBancaria();
+        Aluno aluno1 = new Aluno("Thomas", 23, "123456");
+        Professor professor = new Professor("prof", 47, "Java");
 
-        contaTeste.setTitular("Thomas");
-        contaTeste.setNumeroConta("12234");
+        System.out.println("ALUNO");
+        System.out.println(aluno1.exibirInfo());
+        System.out.println("\n");
+        System.out.println("PROFESSOR");
+        System.out.println(professor.exibirInfo());
 
-        contaTeste.depositar(100.0);
-        contaTeste.depositar(50);
 
-        contaTeste.sacar(10);
-        contaTeste.sacar(10000);
-
-        System.out.println(contaTeste.exibirDados());
     }
 }
