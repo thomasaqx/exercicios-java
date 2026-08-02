@@ -1,25 +1,41 @@
 
-import ex3.ContaBancaria;
-
-import java.util.ArrayList;
-import java.util.List;
+import ex1.Calculadora;
 import java.util.Scanner;
 
 public class Main {
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        ContaBancaria contaTeste = new ContaBancaria();
+        Calculadora calculadora = new Calculadora();
 
-        contaTeste.setTitular("Thomas");
-        contaTeste.setNumeroConta("12234");
+        System.out.println("Escolha a operação (+, -, *, /): *");
+        char operacao = scanner.next().charAt(0);
 
-        contaTeste.depositar(100.0);
-        contaTeste.depositar(50);
 
-        contaTeste.sacar(10);
-        contaTeste.sacar(10000);
+        System.out.println("Digite o número A para realizar a operação");
+        double a = scanner.nextDouble();
+        System.out.println("Digite o número B para realizar a operação");
+        double b = scanner.nextDouble();
 
-        System.out.println(contaTeste.exibirDados());
+        switch (operacao) {
+            case '+':
+                double soma = calculadora.somar(a, b);
+                System.out.println("resultado: " + a + " + " + b + "=" + soma);
+                break;
+            case '-':
+                double subtracao = calculadora.subtrair(a, b);
+                System.out.println("resultado: " + a + " - " + b + "=" + subtracao);
+                break;
+            case '*':
+                double multiplicacao = calculadora.multiplicar(a, b);
+                System.out.println("resultado: " + a + " * " + b + "=" + multiplicacao);
+                break;
+            case '/':
+                double divisao = calculadora.dividir(a, b);
+                System.out.println("resultado: " + a + " / " + b + "=" + divisao);
+                break;
+            default:
+                System.out.println("opção inválida");
+        }
     }
 }

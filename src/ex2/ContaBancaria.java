@@ -1,4 +1,4 @@
-package ex3;
+package ex2;
 
 public class ContaBancaria {
     private String numeroConta;
