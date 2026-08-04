@@ -1,27 +1,22 @@
-
-
-import ex2.ContaBancaria;
-import ex3.Aluno;
-import ex3.Professor;
-import ex4.Circulo;
-import ex4.FormaGeometrica;
-import ex4.Retangulo;
+import ex5.Boleto;
+import ex5.CartaoCredito;
+import ex5.FormaPagamento;
+import ex5.Pix;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Scanner;
 
 public class Main {
 
     public static void main(String[] args) {
 
-        List<FormaGeometrica> lista = new ArrayList<>();
-        lista.add(new Retangulo("RETÂNGULO", 2.5, 3.5));
-        lista.add(new Retangulo("RETÂNGULO", 4.5, 5.5));
-        lista.add(new Circulo("CIRCULO", 8));
+        List<FormaPagamento> listaPagamentos = new ArrayList<>();
+        listaPagamentos.add(new CartaoCredito());
+        listaPagamentos.add(new Pix());
+        listaPagamentos.add(new Boleto());
 
-        for (FormaGeometrica fg : lista) {
-            System.out.println(fg.exibirInfo());
+        for (FormaPagamento fp : listaPagamentos) {
+            fp.processarPagamento(150.00);
         }
     }
 }
